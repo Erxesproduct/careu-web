@@ -14,6 +14,17 @@ Status: blocked for live import; sample storefront catalog implemented.
 - Replace `src/catalog.ts` sample entries only with approved information. Do not import the sample catalog into erxes.
 - The request supplied no erxes instance URL or key variable names. No matching process variables were available. Use the existing instance's approved variable names when supplied, keep credentials server-side, and never place tokens in `VITE_*` variables or source.
 
+## [1.2] Payment setup (QPay)
+
+Status: manual; merchant payment is not enabled in the website.
+
+- Admin: Payment → Settings → Payment methods → QPay (`/payment/settings/methods`). Review invoice states under Payment → Invoices (`/payment/invoices`).
+- Enable the payment plugin in the actual Care U tenant. Enter merchant-issued credentials in the protected admin fields and associate the method with the intended store/POS.
+- Confirm merchant identity, settlement account, supported test environment and callback requirements. Do not assume credentials from another account apply here.
+- Before enabling online payment, connect an authenticated server-side order/invoice flow. Calculate totals from the approved catalog on the server. Never mark an order paid from a client redirect or browser storage.
+- Verify paid, unpaid, expired and cancelled invoices. Repeated callbacks must not cause duplicate fulfillment; verify the expected amount and merchant before accepting payment.
+- Record the test order and invoice references with server-confirmed results. The current preview only opens the public contact channel; it never generates a QR code or simulates payment success.
+
 ## Image sources
 
 - `public/images/careu-logo.jpg`: the public profile image from the supplied Care U Facebook URL, retrieved 2026-11-30.
