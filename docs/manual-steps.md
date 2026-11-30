@@ -25,6 +25,18 @@ Status: manual; merchant payment is not enabled in the website.
 - Verify paid, unpaid, expired and cancelled invoices. Repeated callbacks must not cause duplicate fulfillment; verify the expected amount and merchant before accepting payment.
 - Record the test order and invoice references with server-confirmed results. The current preview only opens the public contact channel; it never generates a QR code or simulates payment success.
 
+## [1.3] eBarimt setup
+
+Status: manual; no tax receipt is issued by the preview.
+
+- Admin: Mongolian → Settings → eBarimt (`/mongolian/settings/ebarimt`). Review accepted/rejected responses under Mongolian → eBarimt responses (`/mongolian/put-response`).
+- Confirm the actual tenant's enabled plugin and permissions. Obtain the merchant's tax registration, branch/district information, POS mapping and product tax classifications.
+- Configure the merchant's supported PosAPI/receipt service through the admin. Installation, service connectivity and POS hardware configuration are operational steps.
+- Issue receipts only from the verified paid order and authoritative totals. Confirm treatment of delivery charges and any applicable exemption with the merchant; do not infer a VAT rate in client code.
+- Validate a successful receipt response, matching amount/tax, and the correct merchant identity. Capture the actual service receipt reference rather than generating a lookalike receipt.
+- Verify retry and refund/cancellation handling with the merchant's supported process so duplicate notifications do not create duplicate tax receipts.
+- The preview explicitly states that no eBarimt receipt exists. It does not request registration numbers or store tax/customer details in browser storage.
+
 ## Image sources
 
 - `public/images/careu-logo.jpg`: the public profile image from the supplied Care U Facebook URL, retrieved 2026-11-30.
