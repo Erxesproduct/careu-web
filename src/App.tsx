@@ -47,6 +47,7 @@ import { DeliveryInfo } from "./DeliveryInfo";
 import { InquirySummary } from "./InquirySummary";
 import { ProductShortcuts } from "./ProductShortcuts";
 import { HomeContact } from "./HomeDetails";
+import { HeaderShortcuts } from "./HeaderShortcuts";
 
 function readStorage(key: string): string | null {
   try {
@@ -259,7 +260,13 @@ export function App() {
             >
               Дэлгүүр
             </a>
-            <a href="/about#our-story">Бидний тухай</a>
+            <a
+              href="/about#our-story"
+              className={isAbout ? "active" : ""}
+              aria-current={isAbout ? "page" : undefined}
+            >
+              Бидний тухай
+            </a>
             <a href="#contact">Холбоо барих</a>
           </nav>
           <form className="header-search" action="/shop" role="search">
@@ -339,6 +346,9 @@ export function App() {
             ))}
           </nav>
         )}
+        <HeaderShortcuts
+          currentCategory={isShop && !favoritesOnly ? category : null}
+        />
       </header>
       <main
         id="main"
@@ -413,190 +423,192 @@ export function App() {
                   шалтгаан хэрэггүй.
                 </span>
               </div>
-              <div className="catalog-notice">
-                <Sparkles size={16} />
-                <p>
-                  Шинэ дэлгүүрийн танилцуулга · Доорх бүтээгдэхүүн, үнэ нь{" "}
-                  <strong>загвар өгөгдөл</strong>. Бодит нэр төрөл, үнийг{" "}
-                  <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
-                    зөвлөхөөс лавлах <ArrowUpRight size={12} />
-                  </a>
-                </p>
-              </div>
-              <div className="catalog-toolbar">
-                <div
-                  className="filter-tabs"
-                  role="group"
-                  aria-label="Бүтээгдэхүүний ангилал"
-                >
-                  {categories.map((item) => (
+              <div className="catalog-panel">
+                <div className="catalog-notice">
+                  <Sparkles size={16} />
+                  <p>
+                    Шинэ дэлгүүрийн танилцуулга · Доорх бүтээгдэхүүн, үнэ нь{" "}
+                    <strong>загвар өгөгдөл</strong>. Бодит нэр төрөл, үнийг{" "}
+                    <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
+                      зөвлөхөөс лавлах <ArrowUpRight size={12} />
+                    </a>
+                  </p>
+                </div>
+                <div className="catalog-toolbar">
+                  <div
+                    className="filter-tabs"
+                    role="group"
+                    aria-label="Бүтээгдэхүүний ангилал"
+                  >
+                    {categories.map((item) => (
+                      <button
+                        key={item}
+                        aria-pressed={category === item && !favoritesOnly}
+                        className={
+                          category === item && !favoritesOnly ? "selected" : ""
+                        }
+                        onClick={() => {
+                          setCategory(item);
+                          setFavoritesOnly(false);
+                        }}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                  <label className="sort-control">
+                    <SlidersHorizontal size={16} />
+                    <span className="sr-only">Эрэмбэлэх</span>
+                    <select
+                      value={sort}
+                      onChange={(event) => setSort(event.target.value as Sort)}
+                    >
+                      <option value="featured">Онцлох сонголт</option>
+                      <option value="price-asc">Үнэ: багаас их</option>
+                      <option value="price-desc">Үнэ: ихээс бага</option>
+                    </select>
+                    <ChevronDown size={13} />
+                  </label>
+                </div>
+                <div className="search-row">
+                  <span className="result-count" aria-live="polite">
+                    {favoritesOnly ? "Хадгалсан · " : ""}
+                    {visible.length} сонголт
+                  </span>
+                  <button
+                    className="mobile-favorites-filter"
+                    aria-pressed={favoritesOnly}
+                    onClick={() => {
+                      setFavoritesOnly((value) => !value);
+                      setCategory("Бүгд");
+                      setQuery("");
+                    }}
+                  >
+                    <Heart
+                      size={13}
+                      fill={favoritesOnly ? "currentColor" : "none"}
+                    />
+                    Хадгалсан ({favorites.length})
+                  </button>
+                  {favoritesOnly && (
                     <button
-                      key={item}
-                      aria-pressed={category === item && !favoritesOnly}
-                      className={
-                        category === item && !favoritesOnly ? "selected" : ""
-                      }
+                      className="text-link"
+                      onClick={() => setFavoritesOnly(false)}
+                    >
+                      Бүгдийг харах <X size={14} />
+                    </button>
+                  )}
+                </div>
+                {visible.length > 0 ? (
+                  <div className="product-grid">
+                    {visible.map((product) => (
+                      <article className="product-card" key={product.id}>
+                        <div
+                          className="product-image"
+                          style={{ backgroundColor: product.color }}
+                        >
+                          <button
+                            className="product-image-button"
+                            onClick={() => setSelected(product)}
+                            aria-label={`${product.name} дэлгэрэнгүй`}
+                          >
+                            <img
+                              src={product.image}
+                              alt={`${product.name} — загвар зураг`}
+                              loading="lazy"
+                              width="650"
+                              height="760"
+                            />
+                          </button>
+                          {product.tag && (
+                            <span className="product-tag">{product.tag}</span>
+                          )}
+                          <button
+                            className={`favorite-button ${favorites.includes(product.id) ? "saved" : ""}`}
+                            aria-label={`${product.name} хадгалах`}
+                            aria-pressed={favorites.includes(product.id)}
+                            onClick={() => toggleFavorite(product)}
+                          >
+                            <Heart
+                              size={18}
+                              fill={
+                                favorites.includes(product.id)
+                                  ? "currentColor"
+                                  : "none"
+                              }
+                            />
+                          </button>
+                          <span className="sample-label">ЗАГВАР ЗУРАГ</span>
+                          <button
+                            className="quick-add"
+                            onClick={() => addToCart(product)}
+                          >
+                            <Plus size={16} /> Сагсанд нэмэх
+                          </button>
+                        </div>
+                        <div className="product-info">
+                          <span className="product-subtitle">
+                            {product.subtitle}
+                          </span>
+                          <button
+                            className="product-name"
+                            onClick={() => setSelected(product)}
+                          >
+                            {product.name}
+                          </button>
+                          <div className="product-price">
+                            <strong>{money(product.price)}</strong>
+                            <span>{product.size} · Жишээ үнэ</span>
+                            <button
+                              className="mobile-add"
+                              aria-label={`${product.name} сагсанд нэмэх`}
+                              onClick={() => addToCart(product)}
+                            >
+                              <Plus size={18} />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="empty-state">
+                    <Search size={36} strokeWidth={1} />
+                    <h3>
+                      {favoritesOnly
+                        ? "Дуртай сонголтоо хадгалаарай"
+                        : "Тохирох бүтээгдэхүүн олдсонгүй"}
+                    </h3>
+                    <p>
+                      {favoritesOnly
+                        ? "Бүтээгдэхүүний зүрхэн дээр дарж энд хадгалах боломжтой."
+                        : "Өөр нэрээр хайх эсвэл ангиллаа өөрчлөөд үзээрэй."}
+                    </p>
+                    <button
+                      className="button button-blue"
                       onClick={() => {
-                        setCategory(item);
+                        setQuery("");
+                        setCategory("Бүгд");
                         setFavoritesOnly(false);
                       }}
                     >
-                      {item}
+                      Бүх сонголтыг харах <ArrowRight size={17} />
                     </button>
-                  ))}
-                </div>
-                <label className="sort-control">
-                  <SlidersHorizontal size={16} />
-                  <span className="sr-only">Эрэмбэлэх</span>
-                  <select
-                    value={sort}
-                    onChange={(event) => setSort(event.target.value as Sort)}
-                  >
-                    <option value="featured">Онцлох сонголт</option>
-                    <option value="price-asc">Үнэ: багаас их</option>
-                    <option value="price-desc">Үнэ: ихээс бага</option>
-                  </select>
-                  <ChevronDown size={13} />
-                </label>
-              </div>
-              <div className="search-row">
-                <span className="result-count" aria-live="polite">
-                  {favoritesOnly ? "Хадгалсан · " : ""}
-                  {visible.length} сонголт
-                </span>
-                <button
-                  className="mobile-favorites-filter"
-                  aria-pressed={favoritesOnly}
-                  onClick={() => {
-                    setFavoritesOnly((value) => !value);
-                    setCategory("Бүгд");
-                    setQuery("");
-                  }}
-                >
-                  <Heart
-                    size={13}
-                    fill={favoritesOnly ? "currentColor" : "none"}
-                  />
-                  Хадгалсан ({favorites.length})
-                </button>
-                {favoritesOnly && (
-                  <button
-                    className="text-link"
-                    onClick={() => setFavoritesOnly(false)}
-                  >
-                    Бүгдийг харах <X size={14} />
-                  </button>
+                  </div>
                 )}
-              </div>
-              {visible.length > 0 ? (
-                <div className="product-grid">
-                  {visible.map((product) => (
-                    <article className="product-card" key={product.id}>
-                      <div
-                        className="product-image"
-                        style={{ backgroundColor: product.color }}
-                      >
-                        <button
-                          className="product-image-button"
-                          onClick={() => setSelected(product)}
-                          aria-label={`${product.name} дэлгэрэнгүй`}
-                        >
-                          <img
-                            src={product.image}
-                            alt={`${product.name} — загвар зураг`}
-                            loading="lazy"
-                            width="650"
-                            height="760"
-                          />
-                        </button>
-                        {product.tag && (
-                          <span className="product-tag">{product.tag}</span>
-                        )}
-                        <button
-                          className={`favorite-button ${favorites.includes(product.id) ? "saved" : ""}`}
-                          aria-label={`${product.name} хадгалах`}
-                          aria-pressed={favorites.includes(product.id)}
-                          onClick={() => toggleFavorite(product)}
-                        >
-                          <Heart
-                            size={18}
-                            fill={
-                              favorites.includes(product.id)
-                                ? "currentColor"
-                                : "none"
-                            }
-                          />
-                        </button>
-                        <span className="sample-label">ЗАГВАР ЗУРАГ</span>
-                        <button
-                          className="quick-add"
-                          onClick={() => addToCart(product)}
-                        >
-                          <Plus size={16} /> Сагсанд нэмэх
-                        </button>
-                      </div>
-                      <div className="product-info">
-                        <span className="product-subtitle">
-                          {product.subtitle}
-                        </span>
-                        <button
-                          className="product-name"
-                          onClick={() => setSelected(product)}
-                        >
-                          {product.name}
-                        </button>
-                        <div className="product-price">
-                          <strong>{money(product.price)}</strong>
-                          <span>{product.size} · Жишээ үнэ</span>
-                          <button
-                            className="mobile-add"
-                            aria-label={`${product.name} сагсанд нэмэх`}
-                            onClick={() => addToCart(product)}
-                          >
-                            <Plus size={18} />
-                          </button>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="empty-state">
-                  <Search size={36} strokeWidth={1} />
-                  <h3>
-                    {favoritesOnly
-                      ? "Дуртай сонголтоо хадгалаарай"
-                      : "Тохирох бүтээгдэхүүн олдсонгүй"}
-                  </h3>
-                  <p>
-                    {favoritesOnly
-                      ? "Бүтээгдэхүүний зүрхэн дээр дарж энд хадгалах боломжтой."
-                      : "Өөр нэрээр хайх эсвэл ангиллаа өөрчлөөд үзээрэй."}
-                  </p>
-                  <button
-                    className="button button-blue"
-                    onClick={() => {
-                      setQuery("");
-                      setCategory("Бүгд");
-                      setFavoritesOnly(false);
-                    }}
+                <div className="catalog-footer">
+                  <span>
+                    <Leaf size={17} /> Бяцхан дадлаас, өөрийгөө хайрлахаас.
+                  </span>
+                  <a
+                    href={MESSENGER_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-link"
                   >
-                    Бүх сонголтыг харах <ArrowRight size={17} />
-                  </button>
+                    Сонголтын талаар зөвлөгөө авах <ArrowUpRight size={17} />
+                  </a>
                 </div>
-              )}
-              <div className="catalog-footer">
-                <span>
-                  <Leaf size={17} /> Бяцхан дадлаас, өөрийгөө хайрлахаас.
-                </span>
-                <a
-                  href={MESSENGER_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-link"
-                >
-                  Сонголтын талаар зөвлөгөө авах <ArrowUpRight size={17} />
-                </a>
               </div>
             </div>
           </section>

@@ -26,12 +26,14 @@ Checked through the shared browser at desktop and mobile viewport sizes:
 
 ## Layout feedback update
 
-- Reduced the desktop header from 98px to 68px and mobile header from 74px to 62px; navigation sits beside the brand instead of the middle of the row.
+- The main header row measures 68px on desktop and 62px on mobile, with navigation beside the brand. A narrow category-shortcut row sits below it and scrolls horizontally on mobile.
+- Four header shortcuts link to face care, body care, cleansers and gifts. Browser checks confirmed result counts of 3, 1, 1 and 1 respectively and the correct active-category indicator.
 - Increased navigation, body, product and supporting text sizes. Promotional text is left-aligned.
 - The homepage contains only a hero, three compact product shortcuts and a contact row, followed by the full shared footer. Repeated promotional content and the service strip have been removed; brand information and FAQ live at `/about`.
 - The full footer is present on home, shop and About pages. Mobile checks confirmed four category links, brand/navigation links, phone, Facebook and Messenger links, with no page overflow.
 - A locally authored botanical SVG adds a deep blue canvas, visible sage shapes, organic outlines, dot patterns and grain without adding more page content. Light hero text and pale product cards provide contrast. Hero imagery has 34px desktop / 28px mobile corners; cards and shop imagery also have rounded corners.
 - The complete catalog is on `/shop`, with direct category/product links and visible header search on all routes.
+- Shop and About use the same blue botanical canvas as Home. Light catalog/FAQ panels keep content readable; About uses light text against the background. Mobile FAQ expansion and category navigation pass without page overflow.
 - Search submission navigates to `/shop?q=...` and preserves the query. The serum search returns one result; clearing search and selecting face care returns three.
 - Product shortcuts open the matching product dialog on the shop route. Header navigation and favorites lead to the shop; home/about links return to the homepage.
 - Vercel rewrite rules support direct `/shop` and `/about` links and reloads. Mobile browser checks confirmed four FAQ entries on the About page, six catalog products on the Shop page, working product shortcuts and no page overflow at 320px or 390px.

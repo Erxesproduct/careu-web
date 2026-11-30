@@ -1186,3 +1186,173 @@ h2 {
   background: #152f51;
   border-top: 1px solid #d3dfc83b;
 }
+
+/* Shared botanical setting with readable content surfaces on every route. */
+html {
+  scroll-padding-top: 124px;
+}
+.header-shortcuts-shell {
+  border-top: 1px solid #e3e8dc;
+  background: #f4f6ed;
+}
+.header-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 39px;
+  padding-block: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.header-shortcuts::-webkit-scrollbar {
+  display: none;
+}
+.header-shortcuts-label {
+  color: #6b7b62;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding-right: 9px;
+  flex-shrink: 0;
+}
+.header-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 5px 11px;
+  font-size: 12px;
+  line-height: 1.4;
+  border: 1px solid #dce4d4;
+  border-radius: 20px;
+  color: #435d4b;
+  background: #fffefa;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.header-shortcuts a:hover {
+  background: #e4ecd4;
+  color: var(--blue);
+}
+.header-shortcuts a:focus-visible {
+  outline-offset: 1px;
+}
+.header-shortcuts a[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.shop-page,
+.about-page {
+  background: #183b60 url("/images/botanical-background.svg") center top / cover
+    no-repeat;
+}
+.shop-page #catalog-title,
+.shop-page .section-aside {
+  color: #fffdf3;
+}
+.shop-page .breadcrumbs {
+  color: #d1dfcc;
+}
+.shop-page .catalog-panel {
+  padding: 26px;
+  background: #fafbf2f5;
+  border: 1px solid #fff9;
+  border-radius: 28px;
+  box-shadow: 0 15px 45px #122b442e;
+}
+.shop-page .catalog-notice {
+  border-radius: 12px;
+}
+.about-page .story-copy h1,
+.about-page .faq-intro h2 {
+  color: #fffdf3;
+}
+.about-page .story-copy h1 em {
+  color: #dceac2;
+  font-style: normal;
+}
+.about-page .story-copy h1 em:after {
+  background: #9dbb7860;
+}
+.about-page .story-copy > p,
+.about-page .faq-intro > p {
+  color: #d9e6df;
+}
+.about-page .story-copy .eyebrow,
+.about-page .faq-intro .eyebrow {
+  color: #bfd3c3;
+}
+.about-page .story-copy > .text-link,
+.about-page .faq-intro > .text-link {
+  color: #f3f6e3;
+}
+.about-page .story-photo {
+  border: 4px solid #eaf0da55;
+  box-shadow: 0 20px 45px #102b4433;
+}
+.about-page .story-signature {
+  border-color: #cadac23d;
+  color: #fffdf3;
+}
+.about-page .story-signature span {
+  color: #d0dfcc;
+}
+.about-page .story-signature img {
+  mix-blend-mode: normal;
+  border-radius: 14px;
+  background: #fffefa;
+  padding: 4px;
+}
+.about-page .faq-list {
+  align-self: start;
+  background: #fafbf2f5;
+  border: 1px solid #fff9;
+  border-radius: 25px;
+  padding: 5px 23px;
+  box-shadow: 0 15px 45px #122b442e;
+  color: var(--ink);
+}
+.about-page .faq-item:first-child {
+  border-top: 0;
+}
+.about-page .faq-item:last-child {
+  border-bottom: 0;
+}
+.shop-page + .footer,
+.about-page + .footer {
+  background: #152f51;
+  border-top: 1px solid #d3dfc83b;
+}
+@media (max-width: 700px) {
+  .header-shortcuts {
+    min-height: 37px;
+    gap: 8px;
+  }
+  .header-shortcuts-label {
+    display: none;
+  }
+  .header-shortcuts a {
+    font-size: 11px;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .shop-page,
+  .about-page {
+    background-size: auto 100%;
+    background-position: 42% top;
+  }
+  .shop-page .catalog-panel {
+    padding: 16px 12px;
+    border-radius: 22px;
+  }
+  .shop-page .catalog-notice {
+    padding: 10px;
+    font-size: 11px;
+  }
+  .about-page .faq-list {
+    border-radius: 22px;
+    padding-inline: 17px;
+  }
+}
