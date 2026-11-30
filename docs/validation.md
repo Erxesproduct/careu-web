@@ -24,6 +24,16 @@ Checked through the shared browser at desktop and mobile viewport sizes:
 - Payment and receipt disclosures appear in the cart. No actual checkout, invoice, paid order or receipt is fabricated.
 - Browser diagnostics showed no console errors during the checked flow.
 
+## Layout feedback update
+
+- Reduced the desktop header from 98px to 68px and mobile header from 74px to 62px; navigation sits beside the brand instead of the middle of the row.
+- Increased navigation, body, product and supporting text sizes. Promotional text is left-aligned.
+- Added layered sage/cream backgrounds, subtle grid and botanical shapes, and a textured blue promotional section.
+- The homepage contains three compact product shortcuts. The complete catalog is on `/shop`, with direct category/product links and visible header search on both routes.
+- Search submission navigates to `/shop?q=...` and preserves the query. The serum search returns one result; clearing search and selecting face care returns three.
+- Product shortcuts open the matching product dialog on the shop route. Header navigation and favorites lead to the shop; home/about links return to the homepage.
+- Vercel rewrite rules support direct `/shop` links and reloads.
+
 ## Outstanding acceptance
 
 The merchant-approved catalog, erxes instance/access, QPay merchant configuration, eBarimt service and approved delivery policy are still missing. A real cart-to-paid-order-to-accepted-receipt test remains blocked. Follow `docs/manual-steps.md` after those prerequisites are available.

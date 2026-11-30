@@ -46,6 +46,7 @@ import { PaymentInfo } from "./PaymentInfo";
 import { ReceiptInfo } from "./ReceiptInfo";
 import { DeliveryInfo } from "./DeliveryInfo";
 import { InquirySummary } from "./InquirySummary";
+import { ProductShortcuts } from "./ProductShortcuts";
 
 function readStorage(key: string): string | null {
   try {
@@ -102,7 +103,7 @@ function Brand({ light = false }: { light?: boolean }) {
   return (
     <a
       className={`brand ${light ? "brand-light" : ""}`}
-      href="#home"
+      href="/"
       aria-label="Care U — Нүүр хуудас"
     >
       <span className="brand-word">
@@ -138,21 +139,32 @@ const faqs = [
 ];
 
 export function App() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Бүгд");
+  const isShop = window.location.pathname.replace(/\/$/, "") === "/shop";
+  const params = new URLSearchParams(window.location.search);
+  const [query, setQuery] = useState(() => params.get("q") ?? "");
+  const [category, setCategory] = useState<string>(
+    () =>
+      categories.find((value) => value === params.get("category")) ?? "Бүгд",
+  );
   const [sort, setSort] = useState<Sort>("featured");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(
+    () => params.get("favorites") === "1",
+  );
   const [favorites, setFavorites] = useState(() =>
     parseFavorites(readStorage(FAVORITES_KEY)),
   );
   const [cart, setCart] = useState(() => parseCart(readStorage(CART_KEY)));
   const [cartOpen, setCartOpen] = useState(false);
   const [deliveryArea, setDeliveryArea] = useState("");
-  const [selected, setSelected] = useState<Product | null>(null);
+  const [selected, setSelected] = useState<Product | null>(() =>
+    isShop
+      ? (products.find((product) => product.id === params.get("product")) ??
+        null)
+      : null,
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-  const searchRef = useRef<HTMLInputElement>(null);
   const visible = selectProducts(
     query,
     category,
@@ -160,6 +172,12 @@ export function App() {
     favoritesOnly ? favorites : undefined,
   );
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  useEffect(() => {
+    document.title = isShop
+      ? "Дэлгүүр · Care U — Everyday Fresh"
+      : "Care U — Өдөр бүрийн бяцхан халамж";
+  }, [isShop]);
 
   useEffect(() => {
     try {
@@ -204,6 +222,10 @@ export function App() {
   }
 
   function chooseCategory(value: string) {
+    if (!isShop) {
+      window.location.assign(`/shop?category=${encodeURIComponent(value)}`);
+      return;
+    }
     setCategory(value);
     setFavoritesOnly(false);
     setQuery("");
@@ -215,42 +237,52 @@ export function App() {
       <a className="skip-link" href="#main">
         Үндсэн агуулга руу очих
       </a>
-      <div id="home" className="announcement">
-        <span>Өдөр бүр өөртөө зориулах бяцхан халамж</span>
-        <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">
-          Бидэнтэй холбогдох <ArrowUpRight size={13} />
-        </a>
-      </div>
-      <header className="header">
+      <header id="home" className="header">
         <div className="container header-main">
           <Brand />
           <nav className="desktop-nav" aria-label="Үндсэн цэс">
-            <a className="active" href="#home">
+            <a
+              className={!isShop ? "active" : ""}
+              href="/"
+              aria-current={!isShop ? "page" : undefined}
+            >
               Нүүр
             </a>
-            <a href="#catalog">
-              Дэлгүүр <ChevronDown size={13} />
+            <a
+              className={isShop ? "active" : ""}
+              href="/shop"
+              aria-current={isShop ? "page" : undefined}
+            >
+              Дэлгүүр
             </a>
-            <a href="#our-story">Бидний тухай</a>
+            <a href="/#our-story">Бидний тухай</a>
             <a href="#contact">Холбоо барих</a>
           </nav>
-          <div className="header-tools">
-            <button
-              className="icon-button"
-              aria-label="Бүтээгдэхүүн хайх"
-              onClick={() => {
-                document
-                  .getElementById("catalog")
-                  ?.scrollIntoView({ behavior: "smooth" });
-                searchRef.current?.focus({ preventScroll: true });
-              }}
-            >
-              <Search size={21} />
+          <form className="header-search" action="/shop" role="search">
+            <label className="sr-only" htmlFor="header-search">
+              Бүтээгдэхүүн хайх
+            </label>
+            <input
+              id="header-search"
+              type="search"
+              name="q"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Бараа хайх..."
+            />
+            <button type="submit" aria-label="Хайх">
+              <Search size={19} />
             </button>
+          </form>
+          <div className="header-tools">
             <button
               className={`icon-button favorites-header ${favoritesOnly ? "is-active" : ""}`}
               aria-label={`Хадгалсан бүтээгдэхүүн, ${favorites.length}`}
               onClick={() => {
+                if (!isShop) {
+                  window.location.assign("/shop?favorites=1");
+                  return;
+                }
                 setFavoritesOnly((value) => !value);
                 setCategory("Бүгд");
                 setQuery("");
@@ -291,9 +323,9 @@ export function App() {
             aria-label="Гар утасны цэс"
           >
             {[
-              ["Нүүр", "#home"],
-              ["Дэлгүүр", "#catalog"],
-              ["Бидний тухай", "#our-story"],
+              ["Нүүр", "/"],
+              ["Дэлгүүр", "/shop"],
+              ["Бидний тухай", "/#our-story"],
               ["Холбоо барих", "#contact"],
             ].map(([label, href]) => (
               <a href={href} key={href} onClick={() => setMenuOpen(false)}>
@@ -304,528 +336,482 @@ export function App() {
           </nav>
         )}
       </header>
-      <main id="main">
-        <section className="hero container" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span /> A LITTLE CARE, EVERY DAY
-            </div>
-            <h1 id="hero-title">
-              Өөртөө зориулах
-              <br />
-              бяцхан <em>халамж.</em>
-            </h1>
-            <p>
-              Өдрийг өнгөлөх жижигхэн дадал.
-              <br />
-              Өөрийгөө хайрлах таны орон зай — Care U.
-            </p>
-            <a href="#catalog" className="button button-blue">
-              Өөрийн сонголтоо олох <ArrowUpRight size={19} />
-            </a>
-            <div className="hero-bottom">
-              <span className="tiny-flower" aria-hidden="true">
-                ✳
-              </span>
-              <span>
-                Everyday fresh.
-                <br />
-                <strong>Everyday you.</strong>
-              </span>
-              <div className="hero-line" />
-              <span className="hero-bottom-note">
-                Танд зориулсан
-                <br />
-                өдөр тутмын арчилгаа
-              </span>
-            </div>
-          </div>
-          <div className="hero-art">
-            <img
-              className="hero-photo"
-              src="/images/hero.jpg"
-              alt="Зөөлөн гэрэл дэх арчилгааны бүтээгдэхүүний дүрслэл"
-              fetchPriority="high"
-              width="1000"
-              height="1200"
-            />
-            <div className="hero-shade" />
-            <span className="hero-photo-label">THE ART OF EVERYDAY CARE</span>
-            <div className="fresh-seal">
-              <Leaf size={23} strokeWidth={1.3} />
-              <span>
-                A MOMENT
-                <br />
-                FOR YOURSELF
-              </span>
-            </div>
-            <div className="hero-caption">
-              <span>
-                Less rush.
-                <br />
-                <i>More you.</i>
-              </span>
-              <span className="photo-index">01 / CARE U</span>
-            </div>
-            <div className="floating-note">
-              <span className="note-icon">
-                <Heart size={20} strokeWidth={1.4} />
-              </span>
-              <div>
-                <strong>Халамж танаас эхэлнэ.</strong>
-                <span>Өнөөдөр өөртөө цаг гаргаарай</span>
-              </div>
-            </div>
-          </div>
-        </section>
-        <div className="service-strip container">
-          <div>
-            <Truck size={22} />
-            <span>
-              <strong>Таны хаягаар хүргэнэ</strong>
-              <small>Нөхцөлөө зөвлөхөөс лавлаарай</small>
-            </span>
-          </div>
-          <div>
-            <MessageCircle size={22} />
-            <span>
-              <strong>Хамтдаа сонгоё</strong>
-              <small>Танд тохирох сонголтын тухай ярилцъя</small>
-            </span>
-          </div>
-          <div>
-            <Heart size={22} />
-            <span>
-              <strong>Өдөр бүрийн бяцхан халамж</strong>
-              <small>Everyday fresh, everyday you</small>
-            </span>
-          </div>
-          <a href={`tel:+976${PHONE}`}>
-            <Phone size={21} />
-            <span>
-              <strong>7272 9909</strong>
-              <small>Бидэнтэй шууд холбогдох</small>
-            </span>
-            <ArrowUpRight size={17} />
-          </a>
-        </div>
-
-        <section
-          className="section container category-section"
-          aria-labelledby="categories-title"
-        >
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">YOUR CARE, YOUR WAY</span>
-              <h2 id="categories-title">Танд юу хэрэгтэй байна?</h2>
-            </div>
-            <a href="#catalog" className="text-link">
-              Бүгдийг үзэх <ArrowUpRight size={17} />
-            </a>
-          </div>
-          <div className="category-grid">
-            {[
-              {
-                title: "Нүүр арчилгаа",
-                english: "FACE CARE",
-                image: "/images/serum.jpg",
-                className: "category-face",
-              },
-              {
-                title: "Бие арчилгаа",
-                english: "BODY CARE",
-                image: "/images/body.jpg",
-                className: "category-body",
-              },
-              {
-                title: "Бэлгийн багц",
-                english: "LITTLE GIFTS",
-                image: "/images/gift.jpg",
-                className: "category-gift",
-              },
-            ].map((item) => (
-              <button
-                className={`category-card ${item.className}`}
-                key={item.title}
-                onClick={() => chooseCategory(item.title)}
-              >
-                <div className="category-image">
-                  <img
-                    src={item.image}
-                    alt=""
-                    loading="lazy"
-                    width="500"
-                    height="420"
-                  />
+      <main id="main" className={isShop ? "shop-page" : "home-page"}>
+        {!isShop && (
+          <>
+            <section className="hero container" aria-labelledby="hero-title">
+              <div className="hero-copy">
+                <div className="eyebrow">
+                  <span /> A LITTLE CARE, EVERY DAY
                 </div>
-                <div className="category-card-bottom">
-                  <div>
-                    <span>{item.english}</span>
-                    <h3>{item.title}</h3>
-                  </div>
-                  <span className="circle-arrow">
-                    <ArrowUpRight size={21} />
+                <h1 id="hero-title">
+                  Өөртөө зориулах
+                  <br />
+                  бяцхан <em>халамж.</em>
+                </h1>
+                <p>
+                  Өдрийг өнгөлөх жижигхэн дадал.
+                  <br />
+                  Өөрийгөө хайрлах таны орон зай — Care U.
+                </p>
+                <a href="/shop" className="button button-blue">
+                  Өөрийн сонголтоо олох <ArrowUpRight size={19} />
+                </a>
+                <div className="hero-bottom">
+                  <span className="tiny-flower" aria-hidden="true">
+                    ✳
+                  </span>
+                  <span>
+                    Everyday fresh.
+                    <br />
+                    <strong>Everyday you.</strong>
+                  </span>
+                  <div className="hero-line" />
+                  <span className="hero-bottom-note">
+                    Танд зориулсан
+                    <br />
+                    өдөр тутмын арчилгаа
                   </span>
                 </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section
-          id="catalog"
-          className="section catalog-section"
-          aria-labelledby="catalog-title"
-        >
-          <div className="container">
-            <div className="section-heading">
-              <div>
-                <span className="eyebrow">THE EVERYDAY EDIT</span>
-                <h2 id="catalog-title">Таны дараагийн дуртай сонголт</h2>
               </div>
-              <span className="section-aside">
-                Өөртөө цаг гаргах
-                <br />
-                шалтгаан хэрэггүй.
-              </span>
+              <div className="hero-art">
+                <img
+                  className="hero-photo"
+                  src="/images/hero.jpg"
+                  alt="Зөөлөн гэрэл дэх арчилгааны бүтээгдэхүүний дүрслэл"
+                  fetchPriority="high"
+                  width="1000"
+                  height="1200"
+                />
+                <div className="hero-shade" />
+                <span className="hero-photo-label">
+                  THE ART OF EVERYDAY CARE
+                </span>
+                <div className="fresh-seal">
+                  <Leaf size={23} strokeWidth={1.3} />
+                  <span>
+                    A MOMENT
+                    <br />
+                    FOR YOURSELF
+                  </span>
+                </div>
+                <div className="hero-caption">
+                  <span>
+                    Less rush.
+                    <br />
+                    <i>More you.</i>
+                  </span>
+                  <span className="photo-index">01 / CARE U</span>
+                </div>
+                <div className="floating-note">
+                  <span className="note-icon">
+                    <Heart size={20} strokeWidth={1.4} />
+                  </span>
+                  <div>
+                    <strong>Халамж танаас эхэлнэ.</strong>
+                    <span>Өнөөдөр өөртөө цаг гаргаарай</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div className="service-strip container">
+              <div>
+                <Truck size={22} />
+                <span>
+                  <strong>Таны хаягаар хүргэнэ</strong>
+                  <small>Нөхцөлөө зөвлөхөөс лавлаарай</small>
+                </span>
+              </div>
+              <div>
+                <MessageCircle size={22} />
+                <span>
+                  <strong>Хамтдаа сонгоё</strong>
+                  <small>Танд тохирох сонголтын тухай ярилцъя</small>
+                </span>
+              </div>
+              <div>
+                <Heart size={22} />
+                <span>
+                  <strong>Өдөр бүрийн бяцхан халамж</strong>
+                  <small>Everyday fresh, everyday you</small>
+                </span>
+              </div>
+              <a href={`tel:+976${PHONE}`}>
+                <Phone size={21} />
+                <span>
+                  <strong>7272 9909</strong>
+                  <small>Бидэнтэй шууд холбогдох</small>
+                </span>
+                <ArrowUpRight size={17} />
+              </a>
             </div>
-            <div className="catalog-notice">
-              <Sparkles size={16} />
-              <p>
-                Шинэ дэлгүүрийн танилцуулга · Доорх бүтээгдэхүүн, үнэ нь{" "}
-                <strong>загвар өгөгдөл</strong>. Бодит нэр төрөл, үнийг{" "}
-                <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
-                  зөвлөхөөс лавлах <ArrowUpRight size={12} />
-                </a>
-              </p>
-            </div>
-            <div className="catalog-toolbar">
-              <div
-                className="filter-tabs"
-                role="group"
-                aria-label="Бүтээгдэхүүний ангилал"
-              >
-                {categories.map((item) => (
+
+            <ProductShortcuts />
+          </>
+        )}
+
+        {isShop && (
+          <section
+            id="catalog"
+            className="section catalog-section"
+            aria-labelledby="catalog-title"
+          >
+            <div className="container">
+              <div className="section-heading">
+                <div>
+                  <span className="eyebrow">THE EVERYDAY EDIT</span>
+                  <nav className="breadcrumbs" aria-label="Хуудасны зам">
+                    <a href="/">Нүүр</a>
+                    <ChevronRight size={14} />
+                    <span>Дэлгүүр</span>
+                  </nav>
+                  <h1 id="catalog-title">Таны арчилгааны булан.</h1>
+                </div>
+                <span className="section-aside">
+                  Өөртөө цаг гаргах
+                  <br />
+                  шалтгаан хэрэггүй.
+                </span>
+              </div>
+              <div className="catalog-notice">
+                <Sparkles size={16} />
+                <p>
+                  Шинэ дэлгүүрийн танилцуулга · Доорх бүтээгдэхүүн, үнэ нь{" "}
+                  <strong>загвар өгөгдөл</strong>. Бодит нэр төрөл, үнийг{" "}
+                  <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
+                    зөвлөхөөс лавлах <ArrowUpRight size={12} />
+                  </a>
+                </p>
+              </div>
+              <div className="catalog-toolbar">
+                <div
+                  className="filter-tabs"
+                  role="group"
+                  aria-label="Бүтээгдэхүүний ангилал"
+                >
+                  {categories.map((item) => (
+                    <button
+                      key={item}
+                      aria-pressed={category === item && !favoritesOnly}
+                      className={
+                        category === item && !favoritesOnly ? "selected" : ""
+                      }
+                      onClick={() => {
+                        setCategory(item);
+                        setFavoritesOnly(false);
+                      }}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+                <label className="sort-control">
+                  <SlidersHorizontal size={16} />
+                  <span className="sr-only">Эрэмбэлэх</span>
+                  <select
+                    value={sort}
+                    onChange={(event) => setSort(event.target.value as Sort)}
+                  >
+                    <option value="featured">Онцлох сонголт</option>
+                    <option value="price-asc">Үнэ: багаас их</option>
+                    <option value="price-desc">Үнэ: ихээс бага</option>
+                  </select>
+                  <ChevronDown size={13} />
+                </label>
+              </div>
+              <div className="search-row">
+                <span className="result-count" aria-live="polite">
+                  {favoritesOnly ? "Хадгалсан · " : ""}
+                  {visible.length} сонголт
+                </span>
+                <button
+                  className="mobile-favorites-filter"
+                  aria-pressed={favoritesOnly}
+                  onClick={() => {
+                    setFavoritesOnly((value) => !value);
+                    setCategory("Бүгд");
+                    setQuery("");
+                  }}
+                >
+                  <Heart
+                    size={13}
+                    fill={favoritesOnly ? "currentColor" : "none"}
+                  />
+                  Хадгалсан ({favorites.length})
+                </button>
+                {favoritesOnly && (
                   <button
-                    key={item}
-                    aria-pressed={category === item && !favoritesOnly}
-                    className={
-                      category === item && !favoritesOnly ? "selected" : ""
-                    }
+                    className="text-link"
+                    onClick={() => setFavoritesOnly(false)}
+                  >
+                    Бүгдийг харах <X size={14} />
+                  </button>
+                )}
+              </div>
+              {visible.length > 0 ? (
+                <div className="product-grid">
+                  {visible.map((product) => (
+                    <article className="product-card" key={product.id}>
+                      <div
+                        className="product-image"
+                        style={{ backgroundColor: product.color }}
+                      >
+                        <button
+                          className="product-image-button"
+                          onClick={() => setSelected(product)}
+                          aria-label={`${product.name} дэлгэрэнгүй`}
+                        >
+                          <img
+                            src={product.image}
+                            alt={`${product.name} — загвар зураг`}
+                            loading="lazy"
+                            width="650"
+                            height="760"
+                          />
+                        </button>
+                        {product.tag && (
+                          <span className="product-tag">{product.tag}</span>
+                        )}
+                        <button
+                          className={`favorite-button ${favorites.includes(product.id) ? "saved" : ""}`}
+                          aria-label={`${product.name} хадгалах`}
+                          aria-pressed={favorites.includes(product.id)}
+                          onClick={() => toggleFavorite(product)}
+                        >
+                          <Heart
+                            size={18}
+                            fill={
+                              favorites.includes(product.id)
+                                ? "currentColor"
+                                : "none"
+                            }
+                          />
+                        </button>
+                        <span className="sample-label">ЗАГВАР ЗУРАГ</span>
+                        <button
+                          className="quick-add"
+                          onClick={() => addToCart(product)}
+                        >
+                          <Plus size={16} /> Сагсанд нэмэх
+                        </button>
+                      </div>
+                      <div className="product-info">
+                        <span className="product-subtitle">
+                          {product.subtitle}
+                        </span>
+                        <button
+                          className="product-name"
+                          onClick={() => setSelected(product)}
+                        >
+                          {product.name}
+                        </button>
+                        <div className="product-price">
+                          <strong>{money(product.price)}</strong>
+                          <span>{product.size} · Жишээ үнэ</span>
+                          <button
+                            className="mobile-add"
+                            aria-label={`${product.name} сагсанд нэмэх`}
+                            onClick={() => addToCart(product)}
+                          >
+                            <Plus size={18} />
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <Search size={36} strokeWidth={1} />
+                  <h3>
+                    {favoritesOnly
+                      ? "Дуртай сонголтоо хадгалаарай"
+                      : "Тохирох бүтээгдэхүүн олдсонгүй"}
+                  </h3>
+                  <p>
+                    {favoritesOnly
+                      ? "Бүтээгдэхүүний зүрхэн дээр дарж энд хадгалах боломжтой."
+                      : "Өөр нэрээр хайх эсвэл ангиллаа өөрчлөөд үзээрэй."}
+                  </p>
+                  <button
+                    className="button button-blue"
                     onClick={() => {
-                      setCategory(item);
+                      setQuery("");
+                      setCategory("Бүгд");
                       setFavoritesOnly(false);
                     }}
                   >
-                    {item}
+                    Бүх сонголтыг харах <ArrowRight size={17} />
                   </button>
-                ))}
-              </div>
-              <label className="sort-control">
-                <SlidersHorizontal size={16} />
-                <span className="sr-only">Эрэмбэлэх</span>
-                <select
-                  value={sort}
-                  onChange={(event) => setSort(event.target.value as Sort)}
-                >
-                  <option value="featured">Онцлох сонголт</option>
-                  <option value="price-asc">Үнэ: багаас их</option>
-                  <option value="price-desc">Үнэ: ихээс бага</option>
-                </select>
-                <ChevronDown size={13} />
-              </label>
-            </div>
-            <div className="search-row">
-              <label className="catalog-search">
-                <Search size={17} />
-                <input
-                  ref={searchRef}
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Өөрийн хэрэгтэйг хайгаарай..."
-                  aria-label="Бүтээгдэхүүний нэрээр хайх"
-                />
-              </label>
-              <span className="result-count" aria-live="polite">
-                {favoritesOnly ? "Хадгалсан · " : ""}
-                {visible.length} сонголт
-              </span>
-              <button
-                className="mobile-favorites-filter"
-                aria-pressed={favoritesOnly}
-                onClick={() => {
-                  setFavoritesOnly((value) => !value);
-                  setCategory("Бүгд");
-                  setQuery("");
-                }}
-              >
-                <Heart size={13} fill={favoritesOnly ? "currentColor" : "none"} />
-                Хадгалсан ({favorites.length})
-              </button>
-              {favoritesOnly && (
-                <button
-                  className="text-link"
-                  onClick={() => setFavoritesOnly(false)}
-                >
-                  Бүгдийг харах <X size={14} />
-                </button>
+                </div>
               )}
-            </div>
-            {visible.length > 0 ? (
-              <div className="product-grid">
-                {visible.map((product) => (
-                  <article className="product-card" key={product.id}>
-                    <div
-                      className="product-image"
-                      style={{ backgroundColor: product.color }}
-                    >
-                      <button
-                        className="product-image-button"
-                        onClick={() => setSelected(product)}
-                        aria-label={`${product.name} дэлгэрэнгүй`}
-                      >
-                        <img
-                          src={product.image}
-                          alt={`${product.name} — загвар зураг`}
-                          loading="lazy"
-                          width="650"
-                          height="760"
-                        />
-                      </button>
-                      {product.tag && (
-                        <span className="product-tag">{product.tag}</span>
-                      )}
-                      <button
-                        className={`favorite-button ${favorites.includes(product.id) ? "saved" : ""}`}
-                        aria-label={`${product.name} хадгалах`}
-                        aria-pressed={favorites.includes(product.id)}
-                        onClick={() => toggleFavorite(product)}
-                      >
-                        <Heart
-                          size={18}
-                          fill={
-                            favorites.includes(product.id)
-                              ? "currentColor"
-                              : "none"
-                          }
-                        />
-                      </button>
-                      <span className="sample-label">ЗАГВАР ЗУРАГ</span>
-                      <button
-                        className="quick-add"
-                        onClick={() => addToCart(product)}
-                      >
-                        <Plus size={16} /> Сагсанд нэмэх
-                      </button>
-                    </div>
-                    <div className="product-info">
-                      <span className="product-subtitle">
-                        {product.subtitle}
-                      </span>
-                      <button
-                        className="product-name"
-                        onClick={() => setSelected(product)}
-                      >
-                        {product.name}
-                      </button>
-                      <div className="product-price">
-                        <strong>{money(product.price)}</strong>
-                        <span>{product.size} · Жишээ үнэ</span>
-                        <button
-                          className="mobile-add"
-                          aria-label={`${product.name} сагсанд нэмэх`}
-                          onClick={() => addToCart(product)}
-                        >
-                          <Plus size={18} />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state">
-                <Search size={36} strokeWidth={1} />
-                <h3>
-                  {favoritesOnly
-                    ? "Дуртай сонголтоо хадгалаарай"
-                    : "Тохирох бүтээгдэхүүн олдсонгүй"}
-                </h3>
-                <p>
-                  {favoritesOnly
-                    ? "Бүтээгдэхүүний зүрхэн дээр дарж энд хадгалах боломжтой."
-                    : "Өөр нэрээр хайх эсвэл ангиллаа өөрчлөөд үзээрэй."}
-                </p>
-                <button
-                  className="button button-blue"
-                  onClick={() => {
-                    setQuery("");
-                    setCategory("Бүгд");
-                    setFavoritesOnly(false);
-                  }}
+              <div className="catalog-footer">
+                <span>
+                  <Leaf size={17} /> Бяцхан дадлаас, өөрийгөө хайрлахаас.
+                </span>
+                <a
+                  href={MESSENGER_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
                 >
-                  Бүх сонголтыг харах <ArrowRight size={17} />
-                </button>
-              </div>
-            )}
-            <div className="catalog-footer">
-              <span>
-                <Leaf size={17} /> Бяцхан дадлаас, өөрийгөө хайрлахаас.
-              </span>
-              <a
-                href={MESSENGER_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link"
-              >
-                Сонголтын талаар зөвлөгөө авах <ArrowUpRight size={17} />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="our-story"
-          className="section container story-section"
-          aria-labelledby="story-title"
-        >
-          <div className="story-photo">
-            <img
-              src="/images/story.jpg"
-              alt="Өдөр тутмын арчилгаанд цаг гаргах тайван мөчийн дүрслэл"
-              loading="lazy"
-              width="900"
-              height="1000"
-            />
-            <span className="story-image-note">SLOW DOWN. TAKE CARE.</span>
-            <div className="story-stamp">
-              a little
-              <br />
-              <i>care</i>
-              <br />
-              goes a long way.
-            </div>
-          </div>
-          <div className="story-copy">
-            <span className="eyebrow">HELLO, WE’RE CARE U</span>
-            <h2 id="story-title">
-              Халамж гэдэг
-              <br />
-              жижиг зүйлээс
-              <br />
-              <em>эхэлдэг.</em>
-            </h2>
-            <p>
-              Завгүй өдрүүдийн дунд өөртөө зориулах хэдхэн хором. Өглөөний
-              шинэхэн мэдрэмж, оройн тайван арчилгаа.
-            </p>
-            <p>
-              Care U-тэй хамт өдөр бүрийн бяцхан дадлаа өөрийгөө хайрлах цаг
-              болгоорой.
-            </p>
-            <div className="story-signature">
-              <img
-                src="/images/careu-logo.jpg"
-                alt="Care U — Everyday Fresh албан ёсны лого"
-                loading="lazy"
-                width="110"
-                height="110"
-              />
-              <div>
-                <strong>With care, for you.</strong>
-                <span>Care U · Everyday Fresh</span>
+                  Сонголтын талаар зөвлөгөө авах <ArrowUpRight size={17} />
+                </a>
               </div>
             </div>
-            <a
-              className="text-link"
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Бидний өдөр тутамтай нэгдэх <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </section>
+          </section>
+        )}
 
-        <section className="ritual-section">
-          <div className="container ritual-inner">
-            <span className="ritual-flower" aria-hidden="true">
-              ✳
-            </span>
-            <span>YOUR DAILY REMINDER</span>
-            <h2>
-              Өнөөдөр өөртөө
-              <br />
-              <em>зөөлөн хандаарай.</em>
-            </h2>
-            <p>Бүх зүйл төгс байх албагүй. Өөртөө анхаарахад л хангалттай.</p>
-            <a href="#catalog" className="button button-cream">
-              Бяцхан халамжаа сонгох <ArrowUpRight size={18} />
-            </a>
-            <span className="ritual-outline" aria-hidden="true">
-              care.
-            </span>
-          </div>
-        </section>
-
-        <section
-          id="faq"
-          className="section container faq-section"
-          aria-labelledby="faq-title"
-        >
-          <div className="faq-intro">
-            <span className="eyebrow">A LITTLE HELP</span>
-            <h2 id="faq-title">
-              Асуух зүйл
-              <br />
-              байна уу?
-            </h2>
-            <p>
-              Танд хэрэгтэй мэдээлэл,
-              <br />
-              нэг дор.
-            </p>
-            <a
-              href={MESSENGER_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
+        {!isShop && (
+          <>
+            <section
+              id="our-story"
+              className="section container story-section"
+              aria-labelledby="story-title"
             >
-              Бидэнтэй ярилцах <MessageCircle size={17} />
-            </a>
-          </div>
-          <div className="faq-list">
-            {faqs.map((faq, index) => (
-              <div
-                className={`faq-item ${expandedFaq === index ? "expanded" : ""}`}
-                key={faq.question}
-              >
-                <h3>
-                  <button
-                    aria-expanded={expandedFaq === index}
-                    aria-controls={`faq-answer-${index}`}
-                    onClick={() =>
-                      setExpandedFaq((current) =>
-                        current === index ? null : index,
-                      )
-                    }
-                  >
-                    {faq.question}
-                    {expandedFaq === index ? (
-                      <Minus size={18} />
-                    ) : (
-                      <Plus size={18} />
-                    )}
-                  </button>
-                </h3>
-                <div id={`faq-answer-${index}`} hidden={expandedFaq !== index}>
-                  <p>{faq.answer}</p>
+              <div className="story-photo">
+                <img
+                  src="/images/story.jpg"
+                  alt="Өдөр тутмын арчилгаанд цаг гаргах тайван мөчийн дүрслэл"
+                  loading="lazy"
+                  width="900"
+                  height="1000"
+                />
+                <span className="story-image-note">SLOW DOWN. TAKE CARE.</span>
+                <div className="story-stamp">
+                  a little
+                  <br />
+                  <i>care</i>
+                  <br />
+                  goes a long way.
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
+              <div className="story-copy">
+                <span className="eyebrow">HELLO, WE’RE CARE U</span>
+                <h2 id="story-title">
+                  Халамж гэдэг
+                  <br />
+                  жижиг зүйлээс
+                  <br />
+                  <em>эхэлдэг.</em>
+                </h2>
+                <p>
+                  Завгүй өдрүүдийн дунд өөртөө зориулах хэдхэн хором. Өглөөний
+                  шинэхэн мэдрэмж, оройн тайван арчилгаа.
+                </p>
+                <p>
+                  Care U-тэй хамт өдөр бүрийн бяцхан дадлаа өөрийгөө хайрлах цаг
+                  болгоорой.
+                </p>
+                <div className="story-signature">
+                  <img
+                    src="/images/careu-logo.jpg"
+                    alt="Care U — Everyday Fresh албан ёсны лого"
+                    loading="lazy"
+                    width="110"
+                    height="110"
+                  />
+                  <div>
+                    <strong>With care, for you.</strong>
+                    <span>Care U · Everyday Fresh</span>
+                  </div>
+                </div>
+                <a
+                  className="text-link"
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Бидний өдөр тутамтай нэгдэх <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </section>
+
+            <section className="ritual-section">
+              <div className="container ritual-inner">
+                <span className="ritual-flower" aria-hidden="true">
+                  ✳
+                </span>
+                <span>YOUR DAILY REMINDER</span>
+                <h2>
+                  Өнөөдөр өөртөө
+                  <br />
+                  <em>зөөлөн хандаарай.</em>
+                </h2>
+                <p>
+                  Бүх зүйл төгс байх албагүй. Өөртөө анхаарахад л хангалттай.
+                </p>
+                <a href="/shop" className="button button-cream">
+                  Бяцхан халамжаа сонгох <ArrowUpRight size={18} />
+                </a>
+                <span className="ritual-outline" aria-hidden="true">
+                  care.
+                </span>
+              </div>
+            </section>
+
+            <section
+              id="faq"
+              className="section container faq-section"
+              aria-labelledby="faq-title"
+            >
+              <div className="faq-intro">
+                <span className="eyebrow">A LITTLE HELP</span>
+                <h2 id="faq-title">
+                  Асуух зүйл
+                  <br />
+                  байна уу?
+                </h2>
+                <p>
+                  Танд хэрэгтэй мэдээлэл,
+                  <br />
+                  нэг дор.
+                </p>
+                <a
+                  href={MESSENGER_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                >
+                  Бидэнтэй ярилцах <MessageCircle size={17} />
+                </a>
+              </div>
+              <div className="faq-list">
+                {faqs.map((faq, index) => (
+                  <div
+                    className={`faq-item ${expandedFaq === index ? "expanded" : ""}`}
+                    key={faq.question}
+                  >
+                    <h3>
+                      <button
+                        aria-expanded={expandedFaq === index}
+                        aria-controls={`faq-answer-${index}`}
+                        onClick={() =>
+                          setExpandedFaq((current) =>
+                            current === index ? null : index,
+                          )
+                        }
+                      >
+                        {faq.question}
+                        {expandedFaq === index ? (
+                          <Minus size={18} />
+                        ) : (
+                          <Plus size={18} />
+                        )}
+                      </button>
+                    </h3>
+                    <div
+                      id={`faq-answer-${index}`}
+                      hidden={expandedFaq !== index}
+                    >
+                      <p>{faq.answer}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
 
         <section id="contact" className="contact-band">
           <div className="container contact-inner">
@@ -879,10 +865,10 @@ export function App() {
           </div>
           <div>
             <h3>Care U</h3>
-            <a href="#our-story">Бидний тухай</a>
-            <a href="#faq">Түгээмэл асуулт</a>
+            <a href="/#our-story">Бидний тухай</a>
+            <a href="/#faq">Түгээмэл асуулт</a>
             <a href="#contact">Холбоо барих</a>
-            <a href="#catalog">Шинэ дэлгүүрийн танилцуулга</a>
+            <a href="/shop">Шинэ дэлгүүрийн танилцуулга</a>
           </div>
           <div className="footer-contact">
             <h3>Хамтдаа сонгоё</h3>
@@ -976,6 +962,10 @@ export function App() {
                 className="button button-blue"
                 onClick={() => {
                   setCartOpen(false);
+                  if (!isShop) {
+                    window.location.assign("/shop");
+                    return;
+                  }
                   document
                     .getElementById("catalog")
                     ?.scrollIntoView({ behavior: "smooth" });

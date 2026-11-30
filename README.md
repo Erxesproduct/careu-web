@@ -1,6 +1,8 @@
 # Care U · Everyday Fresh
 
-A responsive Mongolian storefront preview with a new blue and warm ivory visual identity based on the public Care U logo. Includes category filters, search, sorting, favorites, product details, a persistent sample cart, accessible dialogs, FAQ and direct phone/Messenger contact.
+A responsive Mongolian storefront preview based on the public Care U logo. The homepage introduces the brand with three product shortcuts; the full catalog lives at `/shop`. A compact header includes visible product search on desktop and mobile. Includes category filters, sorting, favorites, product details, a persistent sample cart, accessible dialogs, FAQ and direct phone/Messenger contact.
+
+Shop URLs support `q`, `category`, `favorites=1` and `product` query parameters. Search forms and navigation use native browser links; Vercel rewrites `/shop` requests to the app so direct links and reloads work.
 
 The catalog and prices are clearly labeled design samples. No actual order, payment or tax receipt is created. Replace the sample catalog with merchant-approved data before commerce launch. See [Manual steps](docs/manual-steps.md) for erxes setup requirements.
 
