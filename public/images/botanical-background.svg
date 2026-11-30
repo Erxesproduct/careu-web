@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1600" y2="1200" gradientUnits="userSpaceOnUse"><stop stop-color="#e5e9d2"/><stop offset=".5" stop-color="#f5eedb"/><stop offset="1" stop-color="#d5e0c8"/></linearGradient>
+    <radialGradient id="peach"><stop stop-color="#dfbb96" stop-opacity=".4"/><stop offset="1" stop-color="#e4c3a3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sage"><stop stop-color="#9cb08a" stop-opacity=".45"/><stop offset="1" stop-color="#b5c0a1" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h1600v1200H0z"/>
+  <ellipse cx="300" cy="230" rx="570" ry="470" fill="url(#sage)"/>
+  <ellipse cx="1310" cy="540" rx="530" ry="610" fill="url(#peach)"/>
+  <ellipse cx="850" cy="1190" rx="800" ry="450" fill="url(#sage)"/>
+  <g stroke="#82976c" stroke-opacity=".17" stroke-width="1.5">
+    <path d="M-80 970C150 730 130 380-60 60M-10 800C100 740 210 635 245 473c-152 37-249 163-255 327ZM49 589C123 501 136 362 87 249c-99 90-117 231-38 340ZM-17 848C-44 669-147 568-286 547c13 155 102 265 269 301Z"/>
+    <path d="M1671 1200c-270-157-346-383-279-681M1494 1004c-37-145 10-279 136-382 38 171-8 290-136 382ZM1411 803c-123-74-199-198-195-339 144 72 217 190 195 339ZM1445 912c-148 13-276-38-348-151 155-30 279 20 348 151Z"/>
+  </g>
+  <path d="M900-200C530 54 591 258 875 323c258 59 559 72 590 313 33 256-279 273-403 355" stroke="#fffdf5" stroke-opacity=".29" stroke-width="110"/>
+  <path fill="#39462b" opacity=".035" filter="url(#grain)" d="M0 0h1600v1200H0z"/>
+</svg>

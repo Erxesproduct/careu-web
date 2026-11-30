@@ -2,7 +2,10 @@
 @media (prefers-reduced-motion: reduce) {
   .product-shortcut,
   .shortcut-image img {
-    transition: none;
+    height: 100%;
+    border-radius: inherit;
+    mix-blend-mode: multiply;
+    transition: transform 0.4s;
   }
 }
 :root {
@@ -91,58 +94,35 @@ html {
   padding-left: 13px;
 }
 .home-page {
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 0% 30%, #dce7cf85 0%, transparent 43%),
-    radial-gradient(ellipse at 100% 65%, #e9dab955 0%, transparent 40%), #fbfaf4;
-}
-.hero {
-  margin-top: 24px;
-  margin-bottom: 24px;
-  min-height: 550px;
-  grid-template-columns: 1.08fr 1fr;
-  background: #e8ecd9;
-  border: 1px solid #d9dfcb;
-}
-.hero-copy {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  background: #e3e8d2 url("/images/botanical-background.svg") center top / cover
+    no-repeat;
+}
+.hero {
+  margin-top: 26px;
+  margin-bottom: 6px;
+  min-height: 480px;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 24px;
+  background: transparent;
+  border: 0;
+}
+.hero-copy {
+  position: relative;
   align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 42px 40px;
-  background-image:
-    radial-gradient(ellipse at 10% 25%, #fdf7e7 0%, transparent 70%),
-    repeating-linear-gradient(90deg, transparent 0 74px, #5f765b0a 75px 76px);
+  padding: 30px 30px 30px 10px;
+  background: transparent;
 }
 .hero-copy:before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 310px;
-  height: 310px;
-  right: -195px;
-  top: -120px;
-  border-radius: 50%;
-  border: 40px solid #95a97c26;
-  box-shadow:
-    0 0 0 35px #afbd8d1a,
-    0 0 0 70px #afbd8d0c;
+  display: none;
 }
 .hero-copy:after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 210px;
-  height: 400px;
-  border: 1px solid #6c855b24;
-  border-radius: 100% 0 100% 0;
-  transform: rotate(25deg);
-  right: -125px;
-  bottom: -180px;
-  box-shadow: -35px 0 0 #91a8720b;
+  display: none;
 }
 .hero-copy .eyebrow {
   font-size: 11px;
@@ -173,7 +153,11 @@ h1 {
   font-size: 11px;
 }
 .hero-art {
-  min-height: 550px;
+  min-height: 480px;
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px #3d513818;
+  border: 6px solid #ffffff55;
 }
 .hero-photo-label {
   font-size: 10px;
@@ -220,7 +204,7 @@ h2 {
   font-size: 14px;
 }
 .product-shortcuts {
-  padding-block: 48px 46px;
+  padding-block: 35px 32px;
 }
 .product-shortcuts .section-heading {
   margin-bottom: 23px;
@@ -234,22 +218,26 @@ h2 {
   gap: 18px;
 }
 .product-shortcut {
+  position: relative;
   display: grid;
-  grid-template-columns: 100px 1fr;
-  min-height: 150px;
-  border: 1px solid #d5deca;
-  background: #e5ecd9;
+  grid-template-columns: 108px 1fr;
+  min-height: 142px;
+  border: 1px solid #ffffffa0;
+  border-radius: 23px;
+  overflow: hidden;
+  background: #f1f4e9cc;
+  box-shadow: 0 8px 24px #46553509;
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
 .product-shortcut:nth-child(2) {
-  background: #ede2d7;
-  border-color: #dfd0c2;
+  background: #f4e9decc;
+  border-color: #ffffffa0;
 }
 .product-shortcut:nth-child(3) {
-  background: #e0e6ef;
-  border-color: #ccd6e4;
+  background: #e9eef4cc;
+  border-color: #ffffffa0;
 }
 .product-shortcut:hover {
   transform: translateY(-4px);
@@ -257,6 +245,9 @@ h2 {
 }
 .shortcut-image {
   overflow: hidden;
+  border-radius: 17px;
+  margin: 8px;
+  height: calc(100% - 16px);
 }
 .shortcut-image img {
   height: 100%;
@@ -267,7 +258,7 @@ h2 {
   transform: scale(1.06);
 }
 .shortcut-copy {
-  padding: 19px 16px;
+  padding: 18px 30px 18px 12px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -287,11 +278,16 @@ h2 {
   letter-spacing: -0.7px;
 }
 .shortcut-action {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  font-weight: 600;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 13px;
+  bottom: 13px;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #fffdf3b3;
+  color: var(--blue);
 }
 .shortcut-disclosure {
   font-size: 11px;
@@ -946,5 +942,240 @@ h2 {
   }
   .header .brand-tagline {
     letter-spacing: 1.5px;
+  }
+}
+
+/* A short landing page with a textured background and soft photography. */
+.hero-photo,
+.hero-shade {
+  border-radius: inherit;
+}
+.hero-caption {
+  left: 26px;
+  bottom: 24px;
+}
+.hero-caption > span:first-child {
+  font-size: 27px;
+}
+.product-image {
+  border-radius: 24px;
+}
+.product-image img {
+  border-radius: inherit;
+}
+.detail-image,
+.story-photo {
+  border-radius: 28px;
+  overflow: hidden;
+}
+.detail-image img,
+.story-photo > img {
+  border-radius: inherit;
+}
+.cart-item > img {
+  border-radius: 14px;
+}
+.about-page {
+  background: #f7f6ed;
+  padding-top: 26px;
+}
+.about-page .story-copy h1 {
+  font-size: 43px;
+  line-height: 1.35;
+  margin-block: 22px 25px;
+}
+.home-contact {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 21px 0 28px;
+  border-top: 1px solid #7d916c33;
+}
+.home-contact > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+.home-contact p {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.home-contact p > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #66745b;
+}
+.home-contact > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.compact-footer {
+  background: #f9f8f1;
+  border-top: 1px solid #dfe4d3;
+}
+.compact-footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  min-height: 88px;
+}
+.compact-wordmark {
+  font-family: Georgia, serif;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: -2px;
+}
+.compact-wordmark > span {
+  padding-inline: 1px;
+}
+.compact-footer nav {
+  display: flex;
+  gap: 26px;
+  font-size: 13px;
+}
+.compact-footer nav a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compact-footer-inner > span {
+  font-size: 11px;
+  color: #748069;
+  margin-left: auto;
+}
+@media (max-width: 1000px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .product-shortcut {
+    grid-template-columns: 1fr;
+  }
+  .shortcut-image {
+    height: 145px;
+  }
+  .shortcut-copy {
+    padding: 10px 17px 36px;
+  }
+  .shortcut-copy h3 {
+    font-size: 19px;
+  }
+  .compact-footer-inner {
+    gap: 22px;
+  }
+  .compact-footer nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .home-page {
+    background-size: auto 100%;
+    background-position: 42% top;
+  }
+  .hero {
+    margin-top: 10px;
+    gap: 9px;
+  }
+  .hero-copy {
+    padding: 23px 5px 18px;
+  }
+  .hero-copy > p {
+    font-size: 14px;
+    margin-block: 16px 20px;
+  }
+  .hero-copy .eyebrow {
+    margin-bottom: 16px;
+  }
+  .hero-art {
+    min-height: 300px;
+    border-radius: 28px;
+    border-width: 4px;
+  }
+  .hero-caption > span:first-child {
+    font-size: 25px;
+  }
+  .product-shortcuts {
+    padding-block: 30px 25px;
+  }
+  .product-shortcuts h2 {
+    font-size: 26px;
+  }
+  .product-shortcuts .section-heading {
+    margin-bottom: 18px;
+  }
+  .product-shortcuts .section-heading .text-link {
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-size: 12px;
+  }
+  .shortcut-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .product-shortcut {
+    grid-template-columns: 100px 1fr;
+    min-height: 114px;
+    border-radius: 21px;
+  }
+  .shortcut-image {
+    height: calc(100% - 16px);
+    border-radius: 15px;
+  }
+  .shortcut-copy {
+    padding: 15px 38px 15px 12px;
+  }
+  .shortcut-copy h3 {
+    font-size: 20px;
+    margin-block: 6px 0;
+  }
+  .shortcut-number {
+    font-size: 10px;
+  }
+  .shortcut-disclosure {
+    font-size: 10px;
+    margin-top: 13px;
+  }
+  .product-image {
+    border-radius: 20px;
+  }
+  .home-contact {
+    flex-wrap: wrap;
+    column-gap: 22px;
+    row-gap: 14px;
+    padding-block: 20px;
+  }
+  .home-contact > div {
+    width: 100%;
+  }
+  .home-contact p {
+    font-size: 13px;
+  }
+  .home-contact p > span {
+    font-size: 11px;
+  }
+  .home-contact > a {
+    font-size: 12px;
+  }
+  .compact-footer-inner {
+    flex-wrap: wrap;
+    padding-block: 18px;
+    gap: 13px 25px;
+  }
+  .compact-footer nav {
+    gap: 18px;
+    font-size: 12px;
+  }
+  .compact-footer-inner > span {
+    width: 100%;
+    font-size: 10px;
+    margin-left: 0;
+  }
+  .about-page .story-copy h1 {
+    font-size: 36px;
   }
 }

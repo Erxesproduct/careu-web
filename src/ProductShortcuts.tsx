@@ -10,7 +10,6 @@ export function ProductShortcuts() {
     >
       <div className="section-heading">
         <div>
-          <span className="eyebrow">FIND YOUR LITTLE RITUAL</span>
           <h2 id="shortcuts-title">Таны арчилгаа, таны сонголт.</h2>
         </div>
         <a href="/shop" className="text-link">
@@ -18,7 +17,7 @@ export function ProductShortcuts() {
         </a>
       </div>
       <div className="shortcut-grid">
-        {picks.map((id, index) => {
+        {picks.map((id) => {
           const product = products.find((item) => item.id === id);
           if (!product) return null;
           return (
@@ -37,12 +36,10 @@ export function ProductShortcuts() {
                 />
               </div>
               <div className="shortcut-copy">
-                <span className="shortcut-number">
-                  0{index + 1} / {product.category}
-                </span>
+                <span className="shortcut-number">{product.category}</span>
                 <h3>{product.name}</h3>
-                <span className="shortcut-action">
-                  Сонголттой танилцах <ArrowUpRight size={19} />
+                <span className="shortcut-action" aria-hidden="true">
+                  <ArrowUpRight size={19} />
                 </span>
               </div>
             </a>

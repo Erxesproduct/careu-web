@@ -19,7 +19,6 @@ import {
   SlidersHorizontal,
   Sparkles,
   Trash2,
-  Truck,
   X,
 } from "lucide-react";
 import {
@@ -47,6 +46,7 @@ import { ReceiptInfo } from "./ReceiptInfo";
 import { DeliveryInfo } from "./DeliveryInfo";
 import { InquirySummary } from "./InquirySummary";
 import { ProductShortcuts } from "./ProductShortcuts";
+import { HomeContact, CompactFooter } from "./HomeDetails";
 
 function readStorage(key: string): string | null {
   try {
@@ -140,6 +140,8 @@ const faqs = [
 
 export function App() {
   const isShop = window.location.pathname.replace(/\/$/, "") === "/shop";
+  const isAbout = window.location.pathname.replace(/\/$/, "") === "/about";
+  const isHome = !isShop && !isAbout;
   const params = new URLSearchParams(window.location.search);
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [category, setCategory] = useState<string>(
@@ -176,8 +178,10 @@ export function App() {
   useEffect(() => {
     document.title = isShop
       ? "Дэлгүүр · Care U — Everyday Fresh"
-      : "Care U — Өдөр бүрийн бяцхан халамж";
-  }, [isShop]);
+      : isAbout
+        ? "Бидний тухай · Care U"
+        : "Care U — Өдөр бүрийн бяцхан халамж";
+  }, [isShop, isAbout]);
 
   useEffect(() => {
     try {
@@ -242,9 +246,9 @@ export function App() {
           <Brand />
           <nav className="desktop-nav" aria-label="Үндсэн цэс">
             <a
-              className={!isShop ? "active" : ""}
+              className={isHome ? "active" : ""}
               href="/"
-              aria-current={!isShop ? "page" : undefined}
+              aria-current={isHome ? "page" : undefined}
             >
               Нүүр
             </a>
@@ -255,7 +259,7 @@ export function App() {
             >
               Дэлгүүр
             </a>
-            <a href="/#our-story">Бидний тухай</a>
+            <a href="/about#our-story">Бидний тухай</a>
             <a href="#contact">Холбоо барих</a>
           </nav>
           <form className="header-search" action="/shop" role="search">
@@ -325,7 +329,7 @@ export function App() {
             {[
               ["Нүүр", "/"],
               ["Дэлгүүр", "/shop"],
-              ["Бидний тухай", "/#our-story"],
+              ["Бидний тухай", "/about#our-story"],
               ["Холбоо барих", "#contact"],
             ].map(([label, href]) => (
               <a href={href} key={href} onClick={() => setMenuOpen(false)}>
@@ -336,8 +340,11 @@ export function App() {
           </nav>
         )}
       </header>
-      <main id="main" className={isShop ? "shop-page" : "home-page"}>
-        {!isShop && (
+      <main
+        id="main"
+        className={isShop ? "shop-page" : isAbout ? "about-page" : "home-page"}
+      >
+        {isHome && (
           <>
             <section className="hero container" aria-labelledby="hero-title">
               <div className="hero-copy">
@@ -357,22 +364,6 @@ export function App() {
                 <a href="/shop" className="button button-blue">
                   Өөрийн сонголтоо олох <ArrowUpRight size={19} />
                 </a>
-                <div className="hero-bottom">
-                  <span className="tiny-flower" aria-hidden="true">
-                    ✳
-                  </span>
-                  <span>
-                    Everyday fresh.
-                    <br />
-                    <strong>Everyday you.</strong>
-                  </span>
-                  <div className="hero-line" />
-                  <span className="hero-bottom-note">
-                    Танд зориулсан
-                    <br />
-                    өдөр тутмын арчилгаа
-                  </span>
-                </div>
               </div>
               <div className="hero-art">
                 <img
@@ -384,67 +375,16 @@ export function App() {
                   height="1200"
                 />
                 <div className="hero-shade" />
-                <span className="hero-photo-label">
-                  THE ART OF EVERYDAY CARE
-                </span>
-                <div className="fresh-seal">
-                  <Leaf size={23} strokeWidth={1.3} />
-                  <span>
-                    A MOMENT
-                    <br />
-                    FOR YOURSELF
-                  </span>
-                </div>
+
                 <div className="hero-caption">
                   <span>
                     Less rush.
                     <br />
                     <i>More you.</i>
                   </span>
-                  <span className="photo-index">01 / CARE U</span>
-                </div>
-                <div className="floating-note">
-                  <span className="note-icon">
-                    <Heart size={20} strokeWidth={1.4} />
-                  </span>
-                  <div>
-                    <strong>Халамж танаас эхэлнэ.</strong>
-                    <span>Өнөөдөр өөртөө цаг гаргаарай</span>
-                  </div>
                 </div>
               </div>
             </section>
-            <div className="service-strip container">
-              <div>
-                <Truck size={22} />
-                <span>
-                  <strong>Таны хаягаар хүргэнэ</strong>
-                  <small>Нөхцөлөө зөвлөхөөс лавлаарай</small>
-                </span>
-              </div>
-              <div>
-                <MessageCircle size={22} />
-                <span>
-                  <strong>Хамтдаа сонгоё</strong>
-                  <small>Танд тохирох сонголтын тухай ярилцъя</small>
-                </span>
-              </div>
-              <div>
-                <Heart size={22} />
-                <span>
-                  <strong>Өдөр бүрийн бяцхан халамж</strong>
-                  <small>Everyday fresh, everyday you</small>
-                </span>
-              </div>
-              <a href={`tel:+976${PHONE}`}>
-                <Phone size={21} />
-                <span>
-                  <strong>7272 9909</strong>
-                  <small>Бидэнтэй шууд холбогдох</small>
-                </span>
-                <ArrowUpRight size={17} />
-              </a>
-            </div>
 
             <ProductShortcuts />
           </>
@@ -662,7 +602,7 @@ export function App() {
           </section>
         )}
 
-        {!isShop && (
+        {isAbout && (
           <>
             <section
               id="our-story"
@@ -688,13 +628,13 @@ export function App() {
               </div>
               <div className="story-copy">
                 <span className="eyebrow">HELLO, WE’RE CARE U</span>
-                <h2 id="story-title">
+                <h1 id="story-title">
                   Халамж гэдэг
                   <br />
                   жижиг зүйлээс
                   <br />
                   <em>эхэлдэг.</em>
-                </h2>
+                </h1>
                 <p>
                   Завгүй өдрүүдийн дунд өөртөө зориулах хэдхэн хором. Өглөөний
                   шинэхэн мэдрэмж, оройн тайван арчилгаа.
@@ -724,29 +664,6 @@ export function App() {
                 >
                   Бидний өдөр тутамтай нэгдэх <ArrowUpRight size={17} />
                 </a>
-              </div>
-            </section>
-
-            <section className="ritual-section">
-              <div className="container ritual-inner">
-                <span className="ritual-flower" aria-hidden="true">
-                  ✳
-                </span>
-                <span>YOUR DAILY REMINDER</span>
-                <h2>
-                  Өнөөдөр өөртөө
-                  <br />
-                  <em>зөөлөн хандаарай.</em>
-                </h2>
-                <p>
-                  Бүх зүйл төгс байх албагүй. Өөртөө анхаарахад л хангалттай.
-                </p>
-                <a href="/shop" className="button button-cream">
-                  Бяцхан халамжаа сонгох <ArrowUpRight size={18} />
-                </a>
-                <span className="ritual-outline" aria-hidden="true">
-                  care.
-                </span>
               </div>
             </section>
 
@@ -813,88 +730,102 @@ export function App() {
           </>
         )}
 
-        <section id="contact" className="contact-band">
-          <div className="container contact-inner">
-            <div>
-              <span className="eyebrow">LET’S STAY IN TOUCH</span>
-              <h2>Танд туслахдаа таатай байна.</h2>
-              <p>Нэр төрөл, үнэ, хүргэлтээ бидэнтэй ярилцаарай.</p>
+        {isHome ? (
+          <HomeContact />
+        ) : (
+          <section id="contact" className="contact-band">
+            <div className="container contact-inner">
+              <div>
+                <span className="eyebrow">LET’S STAY IN TOUCH</span>
+                <h2>Танд туслахдаа таатай байна.</h2>
+                <p>Нэр төрөл, үнэ, хүргэлтээ бидэнтэй ярилцаарай.</p>
+              </div>
+              <div className="contact-actions">
+                <a
+                  className="button button-blue"
+                  href={MESSENGER_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <MessageCircle size={18} /> Зурвас бичих{" "}
+                  <ArrowUpRight size={17} />
+                </a>
+                <a href={`tel:+976${PHONE}`} className="contact-phone">
+                  7272 9909 <ArrowUpRight size={17} />
+                </a>
+              </div>
             </div>
-            <div className="contact-actions">
+          </section>
+        )}
+      </main>
+      {isHome ? (
+        <CompactFooter />
+      ) : (
+        <footer className="footer">
+          <div className="container footer-grid">
+            <div className="footer-brand">
+              <Brand light />
+              <p>
+                Өдөр бүрийн бяцхан халамж.
+                <br />
+                Everyday fresh. Everyday you.
+              </p>
               <a
-                className="button button-blue"
-                href={MESSENGER_URL}
+                className="social-link"
+                href={FACEBOOK_URL}
                 target="_blank"
                 rel="noreferrer"
               >
-                <MessageCircle size={18} /> Зурвас бичих{" "}
-                <ArrowUpRight size={17} />
-              </a>
-              <a href={`tel:+976${PHONE}`} className="contact-phone">
-                7272 9909 <ArrowUpRight size={17} />
+                Facebook <ArrowUpRight size={15} />
               </a>
             </div>
+            <div>
+              <h3>Дэлгүүр</h3>
+              {categories.slice(1).map((item) => (
+                <button key={item} onClick={() => chooseCategory(item)}>
+                  {item}
+                </button>
+              ))}
+            </div>
+            <div>
+              <h3>Care U</h3>
+              <a
+                href="/about#our-story"
+                className={isAbout ? "active" : ""}
+                aria-current={isAbout ? "page" : undefined}
+              >
+                Бидний тухай
+              </a>
+              <a href="/about#faq">Түгээмэл асуулт</a>
+              <a href="#contact">Холбоо барих</a>
+              <a href="/shop">Шинэ дэлгүүрийн танилцуулга</a>
+            </div>
+            <div className="footer-contact">
+              <h3>Хамтдаа сонгоё</h3>
+              <a href={`tel:+976${PHONE}`}>
+                <Phone size={16} /> 7272 9909
+              </a>
+              <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
+                <MessageCircle size={16} /> Messenger
+              </a>
+              <p>
+                Үнэ, нөөц болон хүргэлтийн
+                <br />
+                нөхцөлийг лавлан баталгаажуулаарай.
+              </p>
+            </div>
           </div>
-        </section>
-      </main>
-      <footer className="footer">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <Brand light />
-            <p>
-              Өдөр бүрийн бяцхан халамж.
-              <br />
-              Everyday fresh. Everyday you.
-            </p>
-            <a
-              className="social-link"
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Facebook <ArrowUpRight size={15} />
+          <div className="container footer-bottom">
+            <span>© {new Date().getFullYear()} Care U. Everyday Fresh.</span>
+            <span>
+              Made with care <Heart size={12} />
+            </span>
+            <a href="#home">
+              Дээш очих <ArrowDown size={13} className="up-arrow" />
             </a>
           </div>
-          <div>
-            <h3>Дэлгүүр</h3>
-            {categories.slice(1).map((item) => (
-              <button key={item} onClick={() => chooseCategory(item)}>
-                {item}
-              </button>
-            ))}
-          </div>
-          <div>
-            <h3>Care U</h3>
-            <a href="/#our-story">Бидний тухай</a>
-            <a href="/#faq">Түгээмэл асуулт</a>
-            <a href="#contact">Холбоо барих</a>
-            <a href="/shop">Шинэ дэлгүүрийн танилцуулга</a>
-          </div>
-          <div className="footer-contact">
-            <h3>Хамтдаа сонгоё</h3>
-            <a href={`tel:+976${PHONE}`}>
-              <Phone size={16} /> 7272 9909
-            </a>
-            <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
-              <MessageCircle size={16} /> Messenger
-            </a>
-            <p>
-              Үнэ, нөөц болон хүргэлтийн
-              <br />
-              нөхцөлийг лавлан баталгаажуулаарай.
-            </p>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} Care U. Everyday Fresh.</span>
-          <span>
-            Made with care <Heart size={12} />
-          </span>
-          <a href="#home">
-            Дээш очих <ArrowDown size={13} className="up-arrow" />
-          </a>
-        </div>
-      </footer>
+        </footer>
+      )}
 
       {selected && (
         <Modal
