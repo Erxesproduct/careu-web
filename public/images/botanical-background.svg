@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="100" y1="0" x2="1450" y2="1200" gradientUnits="userSpaceOnUse"><stop stop-color="#183b60"/><stop offset=".55" stop-color="#305d76"/><stop offset="1" stop-color="#4c7168"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#97bbad" stop-opacity=".4"/><stop offset="1" stop-color="#97bbad" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#f5f4df" fill-opacity=".12"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h1600v1200H0z"/>
+  <ellipse cx="1270" cy="350" rx="650" ry="650" fill="url(#light)"/>
+  <path d="M1130-160C780 80 1060 400 1430 520c270 88 348 304 160 563" stroke="#b6c9a8" stroke-opacity=".16" stroke-width="190"/>
+  <path d="M-140 660C100 590 120 900 410 985c258 76 625-91 828 260" stroke="#a6be9a" stroke-opacity=".13" stroke-width="135"/>
+  <g fill="#b7cda2" fill-opacity=".13" stroke="#dbe7c8" stroke-opacity=".25" stroke-width="1.5">
+    <path d="M-40 558C125 485 215 320 192 151 40 242-45 392-40 558Z"/>
+    <path d="M-45 690C98 645 224 659 301 764 132 811 21 784-45 690Z"/>
+    <path d="M1499 998c-159-100-242-245-218-401 166 104 237 237 218 401Z"/>
+    <path d="M1484 1085c-178 17-326-40-409-173 186-35 336 28 409 173Z"/>
+  </g>
+  <g stroke="#e1eacf" stroke-opacity=".24" stroke-width="1.2">
+    <path d="M-90 1070C107 866 112 504-13 98M1494 1230c-94-263-135-515 99-800"/>
+    <path d="M-38 563 166 204M1484 982l-181-339M1469 1070l-331-133"/>
+    <path d="M754-90c-76 234 9 362 186 436s441 96 547 295M783-90c-76 234 9 362 186 436s441 96 547 295" stroke-opacity=".11"/>
+  </g>
+  <path fill="url(#dots)" d="M0 0h1600v1200H0z"/>
+  <path fill="#fff" opacity=".035" filter="url(#grain)" d="M0 0h1600v1200H0z"/>
+</svg>
