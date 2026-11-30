@@ -37,6 +37,18 @@ Status: manual; no tax receipt is issued by the preview.
 - Verify retry and refund/cancellation handling with the merchant's supported process so duplicate notifications do not create duplicate tax receipts.
 - The preview explicitly states that no eBarimt receipt exists. It does not request registration numbers or store tax/customer details in browser storage.
 
+## [1.4] Configure delivery zones, fees, and order statuses
+
+Status: manual; authoritative delivery policy and live order state mapping are unavailable.
+
+- Admin: Sales → Settings → POS → selected store → Delivery (`/sales/settings/pos`); Sales → Settings → Deals (`/sales/settings/deals`) for pipeline stages.
+- Source verification: the POS delivery form exposes board, pipeline, stage, map custom field, assigned/watching users and a product mapping. This alone does not establish support for arbitrary zone boundaries or fee matrices. Check the live tenant/storefront before promising those controls.
+- Obtain covered and excluded areas, boundary rules, delivery fees, free-delivery thresholds, timing, pickup availability and the approved stage/transition policy from Gan-Ochir.
+- Configure supported delivery mappings and pricing rules in the appropriate admin. If zone-based pricing needs a separate storefront capability, record that gap instead of inventing a fee or silently treating an unknown area as free delivery.
+- Map payment-pending, paid, packing, dispatched, delivered, cancelled and refunded concepts to the merchant's actual approved statuses. These are review points, not statuses already configured. Require verified payment before fulfillment and define refund/stock handling.
+- Check representative and boundary addresses in each covered area; unsupported addresses must be handled explicitly. Verify any free-delivery threshold against the authoritative order total.
+- The preview's district selector only adds context to an inquiry. Its district list is not a coverage guarantee, delivery fees remain unquoted, and it does not create an order status.
+
 ## Image sources
 
 - `public/images/careu-logo.jpg`: the public profile image from the supplied Care U Facebook URL, retrieved 2026-11-30.
