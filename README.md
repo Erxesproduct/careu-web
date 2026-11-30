@@ -10,8 +10,9 @@ npm run dev
 npm run lint
 npm run typecheck
 npm run build
+npm test
 ```
 
-Build output: `dist`. Deployment: Vercel project `careu-mn`, Vite framework. No credentials are required to build or browse the site. Cart and favorites are stored in the current browser without personal or payment details. Contact links open the Care U Facebook/Messenger page or dial its publicly listed phone number.
+Build output: `dist`. Deployment: Vercel project `careu-mn`, Vite framework. Node 22.18+ is required for the tests' native TypeScript imports. No credentials are required to build or browse the site. Cart and favorites are stored in the current browser without personal or payment details. Contact links open the Care U Facebook/Messenger page or dial its publicly listed phone number. The cart produces a copyable inquiry; it does not send it automatically or create a payment/receipt.
 
 GitHub default branch was verified as `main`. Work branch: `cc/lead-zochil-careu-mn-20261130`.

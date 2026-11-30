@@ -49,6 +49,27 @@ Status: manual; authoritative delivery policy and live order state mapping are u
 - Check representative and boundary addresses in each covered area; unsupported addresses must be handled explicitly. Verify any free-delivery threshold against the authoritative order total.
 - The preview's district selector only adds context to an inquiry. Its district list is not a coverage guarantee, delivery fees remain unquoted, and it does not create an order status.
 
+## [1.5] Place a test order from cart to receipt
+
+Status: blocked for a live order; local catalog/cart/inquiry checks are available and do not constitute payment or receipt acceptance.
+
+1. Complete the approved catalog import and tasks 1.2–1.4 in the actual tenant. Confirm the real storefront/server integration and merchant-supported test payment setup.
+2. Customer path: storefront → approved SKU → cart → checkout → QPay → order confirmation → accepted eBarimt receipt. The current preview intentionally ends at a contact inquiry.
+3. Record SKU, quantity, product subtotal, delivery fee, applicable tax and expected final total before paying. Never use sample prices from this preview as merchant order values.
+4. Verify the server-confirmed invoice, order, inventory effect and accepted receipt all refer to the same merchant/order and agree on totals. Confirm the correct delivery stage.
+5. Refresh/retry and replay supported notifications; verify they do not duplicate orders, fulfillment or tax receipts. Check unpaid/expired invoices and failed receipt issuance.
+6. Record actual order/invoice/receipt references, environment, result, timestamp and deployment commit. Use the merchant's refund/cleanup process and preserve the audit trail.
+
+The preview's cart and favorites persist locally. It validates stored data, limits quantities and creates a copyable inquiry text with sample-price and unquoted-delivery disclosures. The customer deliberately pastes/sends it in Messenger; the site does not send messages automatically, create paid states or issue mock receipts.
+
+## Validation and publication
+
+- Run `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` in this storefront. No erxes monorepo changes are needed for this standalone site.
+- Automated commerce tests cover stored cart validation, forged price rejection, quantity limits/removal, search/category/sort/favorites and cart-to-inquiry totals/disclosures.
+- For the UI smoke test, check desktop and mobile widths, category/search/favorite filters, details modal, cart quantity/removal/persistence, delivery context and clipboard feedback. Check accessible dialog dismissal and absence of horizontal overflow or runtime errors.
+- The GitHub default branch was verified as `main`. The requested branch starts at `origin/main`, with five task commits in order. The previous 2026-11-27 branch remains available as a reference.
+- Publish a PR against `main` and deploy this branch's commit to Vercel project `careu-mn`. Verify the deployment is `READY` and its page/assets return successfully. A successful preview build does not verify erxes/QPay/eBarimt operations.
+
 ## Image sources
 
 - `public/images/careu-logo.jpg`: the public profile image from the supplied Care U Facebook URL, retrieved 2026-11-30.
