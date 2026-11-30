@@ -46,7 +46,7 @@ import { ReceiptInfo } from "./ReceiptInfo";
 import { DeliveryInfo } from "./DeliveryInfo";
 import { InquirySummary } from "./InquirySummary";
 import { ProductShortcuts } from "./ProductShortcuts";
-import { HomeContact, CompactFooter } from "./HomeDetails";
+import { HomeContact } from "./HomeDetails";
 
 function readStorage(key: string): string | null {
   try {
@@ -758,74 +758,70 @@ export function App() {
           </section>
         )}
       </main>
-      {isHome ? (
-        <CompactFooter />
-      ) : (
-        <footer className="footer">
-          <div className="container footer-grid">
-            <div className="footer-brand">
-              <Brand light />
-              <p>
-                Өдөр бүрийн бяцхан халамж.
-                <br />
-                Everyday fresh. Everyday you.
-              </p>
-              <a
-                className="social-link"
-                href={FACEBOOK_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Facebook <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <div>
-              <h3>Дэлгүүр</h3>
-              {categories.slice(1).map((item) => (
-                <button key={item} onClick={() => chooseCategory(item)}>
-                  {item}
-                </button>
-              ))}
-            </div>
-            <div>
-              <h3>Care U</h3>
-              <a
-                href="/about#our-story"
-                className={isAbout ? "active" : ""}
-                aria-current={isAbout ? "page" : undefined}
-              >
-                Бидний тухай
-              </a>
-              <a href="/about#faq">Түгээмэл асуулт</a>
-              <a href="#contact">Холбоо барих</a>
-              <a href="/shop">Шинэ дэлгүүрийн танилцуулга</a>
-            </div>
-            <div className="footer-contact">
-              <h3>Хамтдаа сонгоё</h3>
-              <a href={`tel:+976${PHONE}`}>
-                <Phone size={16} /> 7272 9909
-              </a>
-              <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
-                <MessageCircle size={16} /> Messenger
-              </a>
-              <p>
-                Үнэ, нөөц болон хүргэлтийн
-                <br />
-                нөхцөлийг лавлан баталгаажуулаарай.
-              </p>
-            </div>
-          </div>
-          <div className="container footer-bottom">
-            <span>© {new Date().getFullYear()} Care U. Everyday Fresh.</span>
-            <span>
-              Made with care <Heart size={12} />
-            </span>
-            <a href="#home">
-              Дээш очих <ArrowDown size={13} className="up-arrow" />
+      <footer className="footer">
+        <div className="container footer-grid">
+          <div className="footer-brand">
+            <Brand light />
+            <p>
+              Өдөр бүрийн бяцхан халамж.
+              <br />
+              Everyday fresh. Everyday you.
+            </p>
+            <a
+              className="social-link"
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Facebook <ArrowUpRight size={15} />
             </a>
           </div>
-        </footer>
-      )}
+          <div>
+            <h3>Дэлгүүр</h3>
+            {categories.slice(1).map((item) => (
+              <button key={item} onClick={() => chooseCategory(item)}>
+                {item}
+              </button>
+            ))}
+          </div>
+          <div>
+            <h3>Care U</h3>
+            <a
+              href="/about#our-story"
+              className={isAbout ? "active" : ""}
+              aria-current={isAbout ? "page" : undefined}
+            >
+              Бидний тухай
+            </a>
+            <a href="/about#faq">Түгээмэл асуулт</a>
+            <a href="#contact">Холбоо барих</a>
+            <a href="/shop">Шинэ дэлгүүрийн танилцуулга</a>
+          </div>
+          <div className="footer-contact">
+            <h3>Хамтдаа сонгоё</h3>
+            <a href={`tel:+976${PHONE}`}>
+              <Phone size={16} /> 7272 9909
+            </a>
+            <a href={MESSENGER_URL} target="_blank" rel="noreferrer">
+              <MessageCircle size={16} /> Messenger
+            </a>
+            <p>
+              Үнэ, нөөц болон хүргэлтийн
+              <br />
+              нөхцөлийг лавлан баталгаажуулаарай.
+            </p>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <span>© {new Date().getFullYear()} Care U. Everyday Fresh.</span>
+          <span>
+            Made with care <Heart size={12} />
+          </span>
+          <a href="#home">
+            Дээш очих <ArrowDown size={13} className="up-arrow" />
+          </a>
+        </div>
+      </footer>
 
       {selected && (
         <Modal

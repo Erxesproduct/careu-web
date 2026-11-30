@@ -97,7 +97,7 @@ html {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #e3e8d2 url("/images/botanical-background.svg") center top / cover
+  background: #183b60 url("/images/botanical-background.svg") center top / cover
     no-repeat;
 }
 .hero {
@@ -1014,41 +1014,6 @@ h2 {
   gap: 9px;
   font-size: 13px;
 }
-.compact-footer {
-  background: #f9f8f1;
-  border-top: 1px solid #dfe4d3;
-}
-.compact-footer-inner {
-  display: flex;
-  align-items: center;
-  gap: 35px;
-  min-height: 88px;
-}
-.compact-wordmark {
-  font-family: Georgia, serif;
-  color: var(--blue);
-  font-weight: 700;
-  font-size: 27px;
-  letter-spacing: -2px;
-}
-.compact-wordmark > span {
-  padding-inline: 1px;
-}
-.compact-footer nav {
-  display: flex;
-  gap: 26px;
-  font-size: 13px;
-}
-.compact-footer nav a:hover {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.compact-footer-inner > span {
-  font-size: 11px;
-  color: #748069;
-  margin-left: auto;
-}
 @media (max-width: 1000px) {
   .shortcut-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1064,12 +1029,6 @@ h2 {
   }
   .shortcut-copy h3 {
     font-size: 19px;
-  }
-  .compact-footer-inner {
-    gap: 22px;
-  }
-  .compact-footer nav {
-    gap: 16px;
   }
 }
 @media (max-width: 700px) {
@@ -1161,21 +1120,69 @@ h2 {
   .home-contact > a {
     font-size: 12px;
   }
-  .compact-footer-inner {
-    flex-wrap: wrap;
-    padding-block: 18px;
-    gap: 13px 25px;
-  }
-  .compact-footer nav {
-    gap: 18px;
-    font-size: 12px;
-  }
-  .compact-footer-inner > span {
-    width: 100%;
-    font-size: 10px;
-    margin-left: 0;
-  }
   .about-page .story-copy h1 {
     font-size: 36px;
   }
+}
+
+/* Rich landing canvas; the full shared footer follows the short home content. */
+.home-page .hero-copy h1 {
+  color: #fffdf3;
+}
+.home-page .hero-copy h1 em {
+  color: #dceac2;
+}
+.home-page .hero-copy h1 em:after {
+  background: #9dbb7860;
+}
+.home-page .hero-copy > p {
+  color: #d9e6df;
+}
+.home-page .hero-copy .eyebrow {
+  color: #bfd3c3;
+}
+.home-page .hero-copy .eyebrow > span {
+  background: #dceac2;
+}
+.home-page .hero-copy .button-blue {
+  background: #e7edcd;
+  color: #193c5b;
+  box-shadow: 0 5px 20px #102c4433;
+  border-radius: 10px;
+}
+.home-page .hero-copy .button-blue:hover {
+  background: #f4f6e2;
+}
+.home-page .hero-art {
+  box-shadow: 0 22px 60px #0d253c44;
+  border-color: #eaf0da55;
+}
+.home-page .product-shortcuts h2,
+.home-page .section-heading > .text-link {
+  color: #fffdf1;
+}
+.home-page .product-shortcut {
+  background: #f4f5e7f5;
+  border-color: #ffffff80;
+  box-shadow: 0 10px 25px #112f4320;
+}
+.home-page .product-shortcut:nth-child(2) {
+  background: #f6e5d5f5;
+}
+.home-page .product-shortcut:nth-child(3) {
+  background: #e8edf4f5;
+}
+.home-page .shortcut-disclosure {
+  color: #d2e0ce;
+}
+.home-page .home-contact {
+  border-top-color: #d0dfc73d;
+  color: #f5f7e9;
+}
+.home-page .home-contact p > span {
+  color: #c3d7c8;
+}
+.home-page + .footer {
+  background: #152f51;
+  border-top: 1px solid #d3dfc83b;
 }

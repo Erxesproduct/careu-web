@@ -28,8 +28,9 @@ Checked through the shared browser at desktop and mobile viewport sizes:
 
 - Reduced the desktop header from 98px to 68px and mobile header from 74px to 62px; navigation sits beside the brand instead of the middle of the row.
 - Increased navigation, body, product and supporting text sizes. Promotional text is left-aligned.
-- The homepage contains only a hero, three compact product shortcuts, a contact row and a compact footer. Repeated promotional content and the service strip have been removed; brand information and FAQ live at `/about`.
-- A locally authored botanical SVG adds layered sage/cream washes, organic outlines and subtle grain without adding more page content. Hero imagery has 34px desktop / 28px mobile corners; cards and shop imagery also have rounded corners.
+- The homepage contains only a hero, three compact product shortcuts and a contact row, followed by the full shared footer. Repeated promotional content and the service strip have been removed; brand information and FAQ live at `/about`.
+- The full footer is present on home, shop and About pages. Mobile checks confirmed four category links, brand/navigation links, phone, Facebook and Messenger links, with no page overflow.
+- A locally authored botanical SVG adds a deep blue canvas, visible sage shapes, organic outlines, dot patterns and grain without adding more page content. Light hero text and pale product cards provide contrast. Hero imagery has 34px desktop / 28px mobile corners; cards and shop imagery also have rounded corners.
 - The complete catalog is on `/shop`, with direct category/product links and visible header search on all routes.
 - Search submission navigates to `/shop?q=...` and preserves the query. The serum search returns one result; clearing search and selecting face care returns three.
 - Product shortcuts open the matching product dialog on the shop route. Header navigation and favorites lead to the shop; home/about links return to the homepage.

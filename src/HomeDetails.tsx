@@ -25,25 +25,3 @@ export function HomeContact() {
     </aside>
   );
 }
-
-export function CompactFooter() {
-  return (
-    <footer className="compact-footer">
-      <div className="container compact-footer-inner">
-        <a
-          href="/"
-          className="compact-wordmark"
-          aria-label="Care U — Нүүр хуудас"
-        >
-          Care<span>·</span>You
-        </a>
-        <nav aria-label="Доод цэс">
-          <a href="/shop">Дэлгүүр</a>
-          <a href="/about">Бидний тухай</a>
-          <a href="/about#faq">Тусламж</a>
-        </nav>
-        <span>© {new Date().getFullYear()} Care U · Everyday Fresh</span>
-      </div>
-    </footer>
-  );
-}
